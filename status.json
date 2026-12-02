@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T21:33:17+03:00",
+ "updated_at": "2026-12-02T22:30:00+03:00",
  "account": {
   "username": "gusevmade",
   "followers": 24,
@@ -88,9 +88,9 @@
    "next_run": null
   },
   "coach": {
-   "status": "idle",
-   "task": "Проверил video: 4/10 — отправил на переделку",
-   "last_run": "2026-12-02T11:30:26+03:00",
+   "status": "working",
+   "task": "Разбираю день команды…",
+   "last_run": "2026-12-02T22:30:00+03:00",
    "next_run": "завтра 22:30"
   },
   "archivist": {
