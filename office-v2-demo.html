@@ -4,17 +4,17 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#172333;color:#edf1f5;font:16px system-ui}main{max-width:1000px;margin:auto;padding:20px}a{color:#e5c27d}h1{font-size:clamp(22px,4vw,36px)}nav{display:flex;gap:18px;flex-wrap:wrap}svg{width:100%;height:auto;background:#24354a;border:1px solid #617080;border-radius:12px}svg text{font:14px system-ui;fill:#fff} .room{fill:#34495e;stroke:#8796a5;stroke-width:2}.person{fill:#e5c27d;stroke:#172333;stroke-width:2}.note{color:#b8c5d3}button{padding:10px;background:#e5c27d;color:#172333;border:0;border-radius:6px;font:inherit;cursor:pointer}
 </style><main><h1>GUSEVMADE OFFICE 2.0</h1><p class="note">Демонстрация планировки. Перемещения условные, сервер не подключён.</p>
-<nav><a href="index.html">Классический офис</a><a href="town.html">Дом агентов</a><a href="town_1floor.html">Городок</a></nav>
+<nav><a href="control-v2.html">Панель отчётов</a><a href="index.html">Классический офис</a><a href="town.html">Дом агентов</a><a href="town_1floor.html">Городок</a></nav>
 <p><button id="toggle">Остановить анимацию</button></p>
-<svg viewBox="0 0 760 460" role="img" aria-label="План демонстрационного офиса">
+<svg viewBox="0 0 760 500" role="img" aria-label="План демонстрационного офиса">
 <g id="rooms"></g><g id="staff"></g></svg><p id="info" aria-live="polite">Выберите сотрудника.</p>
 <script>
 const ns='http://www.w3.org/2000/svg', rooms=document.getElementById('rooms'), staff=document.getElementById('staff');
 function el(tag,attrs,parent){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n}
-const names=['Директор','Разработка','Академия Олега','Медцентр','Кофейня','Архив'];
-names.forEach((name,i)=>{const x=20+(i%3)*245,y=20+Math.floor(i/3)*250;el('rect',{x,y,width:230,height:170,rx:8,class:'room'},rooms);el('text',{x:x+12,y:y+25},rooms).textContent=name});
-const people=['Олег','Павел','Елена','Макс','Марина','Гусь'].map((name,i)=>{const g=el('g',{tabindex:0,role:'button','aria-label':name},staff);el('circle',{r:12,class:'person'},g);el('text',{y:29,'text-anchor':'middle'},g).textContent=name;const show=()=>document.getElementById('info').textContent=name+' — демонстрационный персонаж';g.addEventListener('click',show);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});return {g,i}});
+const names=['Директор','Разработка','Академия Олега','Медцентр','Кофейня','Бухгалтерия'];
+names.forEach((name,i)=>{const x=20+(i%3)*245,y=20+Math.floor(i/3)*250;el('rect',{x,y,width:230,height:170,rx:8,class:'room'},rooms);el('text',{x:x+12,y:y+25},rooms).textContent=name;for(let j=0;j<2;j++){const dx=x+24+j*105;el('rect',{x:dx,y:y+48,width:78,height:40,rx:4,fill:'#a78257'},rooms);el('rect',{x:dx+22,y:y+53,width:34,height:19,rx:2,fill:'#182738',stroke:'#9ba9b5'},rooms);el('rect',{x:dx+26,y:y+93,width:26,height:24,rx:6,fill:'#53677b'},rooms)}el('rect',{x:x+185,y:y+130,width:24,height:22,rx:5,fill:'#577d65'},rooms)});
+const people=['Олег','Павел','Елена','Макс','Марина','Наталья','Гусь'].map((name,i)=>{const g=el('g',{tabindex:0,role:'button','aria-label':name},staff);el('circle',{r:12,class:'person'},g);el('text',{y:29,'text-anchor':'middle'},g).textContent=name;const show=()=>document.getElementById('info').textContent=name+' — демонстрационный персонаж';g.addEventListener('click',show);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});return {g,i}});
 let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0;
-function frame(now){if(running&&!document.hidden)t+=Math.min(now-last,50)/1000;last=now;people.forEach(({g,i})=>{const x=65+i*125+Math.sin(t*.5+i)*35,y=220+Math.sin(t*.7+i)*13;g.setAttribute('transform','translate('+x+' '+y+')')});requestAnimationFrame(frame)}
+function frame(now){if(running&&!document.hidden)t+=Math.min(now-last,50)/1000;last=now;people.forEach(({g,i})=>{const x=55+i*108+Math.sin(t*.5+i)*24,y=220+Math.sin(t*.7+i)*13;g.setAttribute('transform','translate('+x+' '+y+')')});requestAnimationFrame(frame)}
 const b=document.getElementById('toggle');function label(){b.textContent=running?'Остановить анимацию':'Запустить анимацию'}b.onclick=()=>{running=!running;label()};label();requestAnimationFrame(frame);
 </script></main></html>
